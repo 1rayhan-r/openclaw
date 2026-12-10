@@ -484,7 +484,11 @@ describe("security audit hooks ingress findings", () => {
         OPENCLAW_GATEWAY_TOKEN: hookToken,
       },
     );
-    checkHooks({ hooks: { enabled: true, token: hookToken } }, "default_session_key_unset");
+    expect(
+      collectHooksHardeningFindings({
+        hooks: { enabled: true, token: hookToken, allowedAgentIds: ["main"] },
+      }),
+    ).toEqual([]);
     checkHooks(
       { hooks: { ...baseHooks, allowedAgentIds: ["*"] } },
       "allowed_agent_ids_unrestricted",

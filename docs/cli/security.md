@@ -47,7 +47,6 @@ Startup logs a non-fatal security warning, and audit flags `hooks.token` reuse o
 
 - `hooks.token` is short
 - `hooks.path="/"`
-- `hooks.defaultSessionKey` is unset
 - `hooks.allowedAgentIds` is unrestricted
 - request `sessionKey` overrides are enabled
 - overrides are enabled without `hooks.allowedSessionKeyPrefixes`
